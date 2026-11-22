@@ -1,8 +1,8 @@
 # Methodology
 
 How the data for "The Weight of Surveillance" was collected, cleaned and analysed, and what it can and cannot
-show. Numbers are in [results_numbers.md](results_numbers.md); commands and file layout are in the
-[README](../README.md).
+show. Numbers are in [results_numbers.md](results_numbers.md); commands and file layout are in
+[reproduce.md](reproduce.md).
 
 ## 1. Question and scope
 
@@ -91,6 +91,9 @@ Applied in the crawler and again in dbt
 | first-party | the site and domains of the same owner | DuckDuckGo entities, [lists/site_aliases.csv](../lists/site_aliases.csv) |
 | other | CDNs, fonts, video, payment, everything else | |
 
+Tracker cookies are detected by domain and by name (`_ga`, `_fbp`, ..., see
+[lists/tracker_cookie_names.txt](../lists/tracker_cookie_names.txt)).
+
 A **company** is the owner of a tracking domain in the DuckDuckGo entity list (Google LLC covers DoubleClick,
 Google Analytics, Google Ads). Self-hosted tracking (`<site> (first-party)`) counts as tracking requests and bytes
 but not as a company. A test checks that dbt and the crawler agree on every request's category.
@@ -174,7 +177,23 @@ Bytes and script time per state (business question 1) are collected (`*_tracking
 
 ## 12. Limitations
 
-See the README section "Limitations". The most important for reading the results: Accept counts on the heaviest
-media sites are lower bounds; Reject results cover only sites where a free reject worked; requests before a choice
-or after a reject are indicators, not proof of a violation (partners may claim "legitimate interest", and some
-measurement is treated as consent-free); one visit per site and state.
+- **Coverage.** 18 of the 525 sites (3.4%) have no data (section 2). Accept or reject clicks that could not be
+  verified are excluded: 64 of the 449 sites with a banner (14%) lack a usable Accept visit, 148 (33%) a usable
+  Reject visit, mostly because no free reject was found. Reject results therefore describe the sites that let you
+  say no.
+- **Lower bounds.** Pages whose request flood after Accept filled the browser's memory are stopped; their numbers
+  are lower bounds (`is_lower_bound`), above all on the heaviest media sites.
+- **Only what the browser sees.** Server-side data sharing (e.g. server-to-server ad auctions) is not visible, so
+  observed companies are a lower bound of who receives data.
+- **Tracker lists.** International lists miss part of the German ad-tech market; the custom lists are reviewed by
+  hand.
+- **Clicks to reject** cannot be measured for consent platforms controlled through an API (e.g. Sourcepoint).
+- **Content blockers.** The crawler runs Chrome with a temporary profile and extensions disabled, so a blocker in a
+  personal Chrome profile cannot affect it; a per-machine check shows the same share of visits reaching Google on
+  all four crawl machines. Manual checks use a Chrome profile without extensions. A blocker can only hide
+  tracking, never create it, so findings confirmed by hand stay valid either way.
+- **Not a legal verdict.** Requests before consent or after a reject are indicators, not proof of a violation:
+  partners may claim "legitimate interest", and some measurement is treated as consent-free. The four Swiss sites
+  (`site_country = 'CH'`) fall under Swiss data protection law, not the GDPR; the two Austrian sites are under the
+  GDPR like the German ones.
+- **One visit** per site and state, home pages only, no login (repeat variance in the pilot: about 8%).
