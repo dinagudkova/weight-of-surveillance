@@ -69,7 +69,8 @@ but have no platform name per site (73 there).
 
 Source: `fct_visits.site_pay_or_okay` (sites with a banner). The flag means the banner offers a paid,
 tracking-free subscription. It does not by itself mean there is no free reject: kleinanzeigen.de, for example,
-offers both (checked by hand). markt.de offers only "Accept all" or a subscription (checked by hand).
+offers both (checked by hand). On the 11 other hand-checked sites there is no free way to refuse advertising
+(see below).
 
 | Group                               | Sites with a paid option |
 | ----------------------------------- | ------------------------ |
@@ -91,19 +92,40 @@ the banner offers a paid subscription (`pay_or_okay`) and whether the crawler ma
 | Reject option (value in the mart)  | Meaning                                                                                                                                | All groups    | Media         |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------- |
 | `reject on first layer`          | no paid option, reject worked                                                                                                          | 235           | 33            |
-| `reject only in settings`        | paid option, a free reject worked anyway (the first layer offers accept or subscribe, so the reject sits deeper, e.g. in the settings) | 66            | 48            |
+| `reject only in settings`        | paid option, but the crawler closed the banner with a reject (not on the first layer). Not necessarily a reject a person can make, see below | 66            | 48            |
 | `no reject without subscription` | paid option, the crawler found no free way to reject                                                                                   | 82            | 65            |
 | `reject not verified`            | no paid option, reject could not be verified                                                                                           | 66            | 19            |
 | **Total**                    |                                                                                                                                        | **449** | **165** |
 
-So every one of the 148 banners with a paid option either hides the free reject below the first layer or, as
-far as the crawler could tell, has none. Both labels are the crawler's result, not a proof:
+Both labels are the crawler's result, not a proof. Hand checks (Chrome profile without extensions, fresh page
+load, nothing accepted):
 
-- **"reject only in settings" is inferred**, not observed: the crawler does not record where it found the reject.
-  56 of the 66 sites use Sourcepoint, where the path to the reject cannot be measured (see [methodology.md](methodology.md), section 12).
-- **"no reject without subscription" means the crawler found none.** Two sites were checked by hand: markt.de
-  confirmed (only "Accept all" or a subscription); kleinanzeigen.de **not confirmed**: the crawler found no free
-  reject, by hand there is one in the settings. So the 82 sites (media: 65 of 165, 39%) are an upper estimate.
+| Site | Label from the crawl | By hand | Date |
+|---|---|---|---|
+| markt.de | `no reject without subscription` | only "Accept all" or a subscription: **confirmed** | 2 Nov 2026 |
+| kleinanzeigen.de | `no reject without subscription` | "Alle ablehnen und fortfahren" in the privacy settings: **free reject exists** | 2 and 22 Nov 2026 |
+| spiegel.de | `reject only in settings` | settings: personalised advertising, own offers and product development are "consent required" (only "Accept"); optional purposes (social media embeds, political ads, recommendations) can be rejected; "Apply settings" does nothing until the required purposes are accepted: **no free reject of advertising** | 22 Nov 2026 |
+| bild.de | `reject only in settings` | settings: advertising marked "Erforderlich für kostenfreie Nutzung"; only Utiq and netID can be refused: **no free reject of advertising** | 22 Nov 2026 |
+| welt.de | `reject only in settings` | same banner as bild.de (same publisher): **no free reject of advertising** | 22 Nov 2026 |
+| t-online.de | `reject only in settings` | Datenschutz-Manager: consent to personalised ads, tracking and Utiq "für eine kostenfreie Nutzung Voraussetzung"; only external content and push messages can be refused: **no free reject of advertising** | 22 Nov 2026 |
+| web.de | `reject only in settings` | no reject and no settings on the banner; only "Abfrage nochmals anzeigen" (decide later; no ad tracking until the next visit): **no free reject** | 22 Nov 2026 |
+| focus.de | `reject only in settings` | contentpass banner; settings: without a subscription "die Abwahl nur eingeschränkt möglich", advertising purposes marked required: **no free reject of advertising** | 22 Nov 2026 |
+| chip.de | `reject only in settings` | same contentpass banner as focus.de (same publisher): **no free reject of advertising** | 22 Nov 2026 |
+| n-tv.de | `reject only in settings` | settings: personalised advertising "Zustimmung erforderlich, um n-tv.de zu nutzen"; social media, identifiers and analytics can be refused: **no free reject of advertising** | 22 Nov 2026 |
+| stern.de | `reject only in settings` | settings: personalised advertising and product development only "Zustimmen"; only editorial recommendations can be refused: **no free reject of advertising** | 22 Nov 2026 |
+| heise.de | `reject only in settings` | settings: "consent to personalised advertising is always required for use without a Pur subscription": **no free reject of advertising** | 22 Nov 2026 |
+
+What this means:
+
+- **`reject only in settings` is not a choice a person has on any of the 10 checked sites** (all media, five
+  publishers). The crawler does not record
+  where or how its reject happened; on 56 of the 66 sites it went through autoconsent's rule for Sourcepoint,
+  whose path cannot be seen from outside (see [methodology.md](methodology.md), section 12). The Reject visits of
+  these sites show what happens when the consent platform records a reject, not what a visitor can do.
+- **`no reject without subscription` can also be wrong the other way** (kleinanzeigen.de).
+- So the 82 sites (media: 65 of 165, 39%) are a **lower bound** for media banners without a free "no". If the
+  other 38 media sites labelled `reject only in settings` are like the 10 checked, the share is 68% (113 of 165).
+  The 18 such sites outside media (services 13, finance & health 5) were not checked.
 
 "No free reject found" by group (`mart_group_summary.sites_no_free_reject`): media 65, services &
 entertainment 13, shopping 2, finance & health 2.

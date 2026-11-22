@@ -76,7 +76,8 @@ Definitions in [dbt/models/prep/prep_visits.sql](../dbt/models/prep/prep_visits.
 Coverage on the 449 banner sites: no choice 446, Accept 385 (86%), Reject 301 (67%). Reject has the lowest
 coverage because a free reject does not always exist or work: on 82 banners with a paid option the crawler found
 no free way to reject, and on 66 sites without a paid option the reject could not be verified. The Reject results
-therefore describe the sites that let you say no (media: 81 of 165).
+therefore describe the sites where a reject could be recorded (media: 81 of 165). On sites with a paid option this
+reject may not be one a visitor can make (section 9).
 
 ## 5. Classifying requests
 
@@ -149,7 +150,7 @@ from the page (resource timing). Dates and results are in [results_numbers.md](r
 
 | What | Sites | Result |
 |---|---|---|
-| Paid option and free reject | markt.de, kleinanzeigen.de | markt.de: only "Accept all" or subscription; kleinanzeigen.de: free reject in the settings |
+| Paid option and free reject | markt.de, kleinanzeigen.de and 10 sites labelled `reject only in settings` (spiegel.de, bild.de, welt.de, t-online.de, web.de, focus.de, n-tv.de, stern.de, chip.de, heise.de) | markt.de: only "Accept all" or subscription; kleinanzeigen.de: free reject in the settings; all 10 others: advertising "required for free use" even in the settings, although the crawl recorded a working reject |
 | Consent Mode "granted" before any choice | bwin.de, baur.de, fr.de | bwin.de confirmed; baur.de, fr.de not reproduced |
 | Consent Mode "granted" after Reject | traum-ferienwohnungen.de | not reproduced; the crawl's reject used autoconsent's heuristic mode before the banner was visible |
 | Reject visits that look like Accept | 10 sites | 5 confirmed, 3 partly, 1 artefact of the ratio, 1 not reproduced |
@@ -180,8 +181,13 @@ Bytes and script time per state (business question 1) are collected (`*_tracking
 
 - **Coverage.** 18 of the 525 sites (3.4%) have no data (section 2). Accept or reject clicks that could not be
   verified are excluded: 64 of the 449 sites with a banner (14%) lack a usable Accept visit, 148 (33%) a usable
-  Reject visit, mostly because no free reject was found. Reject results therefore describe the sites that let you
-  say no.
+  Reject visit, mostly because no free reject was found. Reject results therefore describe the sites where a
+  reject could be recorded.
+- **Reject on sites with a paid option.** On 66 such sites the crawler closed the banner with a reject, mostly
+  through autoconsent's Sourcepoint rule. The crawler does not record the path, and on all 10 sites checked by
+  hand a visitor cannot refuse advertising without a subscription. The label
+  `reject only in settings` and these sites' Reject visits therefore need a hand check before they are read as a
+  free choice.
 - **Lower bounds.** Pages whose request flood after Accept filled the browser's memory are stopped; their numbers
   are lower bounds (`is_lower_bound`), above all on the heaviest media sites.
 - **Only what the browser sees.** Server-side data sharing (e.g. server-to-server ad auctions) is not visible, so

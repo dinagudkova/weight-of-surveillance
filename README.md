@@ -50,8 +50,10 @@ public sector, which has too few sites with a banner; details in [notebooks/stat
   banner after Accept, Microsoft on 74%, and even the 15th most frequent company on more than half. After Reject,
   Google is still seen on 24% of the sites.
 - **Paying instead of consenting:** 148 banners offer a paid, tracking-free subscription, 113 of them on media
-  sites. On 82 of them (65 media sites) the crawler found no free way to reject; this is an upper estimate (one
-  of two hand-checked sites had a free reject in the settings).
+  sites. On 82 of them (65 media sites, 39%) the crawler found no free way to reject. On the other 66 the crawler
+  did close the banner with a reject, but a person cannot: on all 10 of these sites checked by hand (all media),
+  the settings mark personalised advertising as required for free use. So 39% of media sites is a lower bound for
+  banners without a free "no"; if the other 38 media sites of this kind are the same, it is 68% (113 of 165).
 
 ## Pipeline
 
@@ -94,7 +96,9 @@ All commands, crawler options and output files: [docs/reproduce.md](docs/reprodu
 
 - Pages whose request flood after "Accept all" filled the browser's memory are stopped; their numbers are lower
   bounds.
-- Reject results cover only sites where a free reject could be clicked and verified (301 of 449 banner sites).
+- Reject results cover only sites where a reject could be clicked and verified (301 of 449 banner sites). On
+  sites with a paid option, the crawler's reject may not be one a person can make (see
+  [docs/results_numbers.md](docs/results_numbers.md#reject-options)).
 - Server-side data sharing is not visible from the browser, so observed companies are a lower bound of who
   receives data.
 - Requests before consent or after a reject are indicators, not proof of a legal violation.

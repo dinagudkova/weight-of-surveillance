@@ -26,8 +26,9 @@ browser sees after "Accept all": media 210 promised vs 101 seen, shopping 102 vs
 7 sites ask consent for the entire IAB list of 900+ vendors.
 *Action:* trim the vendor list to the partners in use; a shorter list is also easier for users to understand.
 
-**4. If the banner offers a subscription, keep the free choice findable.** 148 banners offer a paid option. On every
-one of them the crawler either managed a reject that is not on the first layer (66) or found none (82). Pre-ticked categories
+**4. If the banner offers a subscription, keep the free choice findable.** 148 banners offer a paid option. On 82
+of them the crawler found no free way to reject; on all 10 of the other 66 checked by hand (all media)
+advertising is "required for free use" even in the settings. Pre-ticked categories
 turn "Save" into consent (novoline.de, checked by hand).
 *Action:* say on the first layer where the free option is; no pre-ticked optional categories.
 
@@ -62,7 +63,9 @@ Reject; Accept is higher than Reject on 90% of sites. Reject does not mean zero 
 most of it.
 
 **2. Look past the first layer.** When the banner offers only "Accept" or a subscription, a free reject is
-sometimes deeper in the banner, e.g. in the settings (the crawler managed a free reject on 66 such sites). Check that optional categories are not switched on in advance.
+sometimes in the settings (kleinanzeigen.de: "Alle ablehnen und fortfahren"). On many news sites it is not
+there: the settings only let you refuse extras such as social media embeds. Check that optional categories are not
+switched on in advance.
 
 **3. Ignoring the banner is not the same as rejecting.** While the banner stays unanswered, little happens after
 the page has loaded (median 0 requests), but what loads with the page already reaches third parties: 406 of 503
@@ -78,4 +81,5 @@ what happens to the data on the servers or how much consent earns publishers.
 
 - Publisher revenue side: no data in this project; the natural next step.
 - A dedicated ID-sync mart, to back recommendation 2 for regulators with a count instead of hand-checked examples.
-- Hand checks of more "reject only in settings" and "no free reject" sites: so far two were checked.
+- Hand checks of the remaining banners with a paid option: 12 of 148 were checked; the crawler's label matched
+  what a visitor can do on one of them (markt.de).
