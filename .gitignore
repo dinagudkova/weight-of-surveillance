@@ -14,3 +14,4 @@ dbt_packages/
 .claude/scheduled_tasks*
 *.twbx
 *.hyper
+dbt/.user.yml

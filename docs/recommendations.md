@@ -1,6 +1,6 @@
-# Recommendations (draft)
+# Recommendations
 
-Draft for stand-up 3. Every number comes from [results_numbers.md](results_numbers.md); medians are over sites
+Every number comes from [results_numbers.md](results_numbers.md); medians are over sites
 with a consent banner. The data shows **indicators, not legal findings**: whether a given request is allowed
 (consent, "legitimate interest", consent-free measurement) is for lawyers and data protection authorities to decide.
 
@@ -27,7 +27,7 @@ browser sees after "Accept all": media 210 promised vs 101 seen, shopping 102 vs
 *Action:* trim the vendor list to the partners in use; a shorter list is also easier for users to understand.
 
 **4. If the banner offers a subscription, keep the free choice findable.** 148 banners offer a paid option. On every
-one of them the free reject is below the first layer (66) or the crawler found none (82). Pre-ticked categories
+one of them the crawler either managed a reject that is not on the first layer (66) or found none (82). Pre-ticked categories
 turn "Save" into consent (novoline.de, checked by hand).
 *Action:* say on the first layer where the free option is; no pre-ticked optional categories.
 
@@ -42,8 +42,8 @@ site next to its group.
 banners where no free reject was found.
 
 **2. Look at the few places that shape many sites.** Two consent platforms run most of the subscription banners
-(Sourcepoint on 78 sites with a paid option, consentmanager on 38), and one publisher network (Ippen, opencmp)
-syncs IDs before a choice. Reviewing a platform's default setup or a network's configuration reaches dozens of
+(Sourcepoint on 78 sites with a paid option, consentmanager on 38), and on one publisher network (Ippen, opencmp)
+ID syncing before a choice was confirmed by hand on mannheim24.de. Reviewing a platform's default setup or a network's configuration reaches dozens of
 sites at once.
 
 **3. Clarify what may happen after a reject.** On more than half of the sites with a working reject, ad-tech
@@ -62,7 +62,7 @@ Reject; Accept is higher than Reject on 90% of sites. Reject does not mean zero 
 most of it.
 
 **2. Look past the first layer.** When the banner offers only "Accept" or a subscription, a free reject is
-sometimes in the settings (66 sites). Check that optional categories are not switched on in advance.
+sometimes deeper in the banner, e.g. in the settings (the crawler managed a free reject on 66 such sites). Check that optional categories are not switched on in advance.
 
 **3. Ignoring the banner is not the same as rejecting.** While the banner stays unanswered, little happens after
 the page has loaded (median 0 requests), but what loads with the page already reaches third parties: 406 of 503
@@ -74,8 +74,8 @@ Home pages only, without login; one visit per site and consent state; Accept cou
 lower bounds; Reject results cover only sites where a free reject worked (media: 81 of 165). The data does not show
 what happens to the data on the servers or how much consent earns publishers.
 
-## Open for the final version
+## Follow-ups
 
-- Publisher revenue side: no data in this project; name it as the natural follow-up.
-- Dedicated ID-sync mart, to back recommendation 2 for regulators with a count instead of hand-checked examples.
-- Review the wording with the dashboard captions so both use the same numbers.
+- Publisher revenue side: no data in this project; the natural next step.
+- A dedicated ID-sync mart, to back recommendation 2 for regulators with a count instead of hand-checked examples.
+- Hand checks of more "reject only in settings" and "no free reject" sites: so far two were checked.

@@ -96,7 +96,8 @@ Tracker cookies are detected by domain and by name (`_ga`, `_fbp`, ..., see
 
 A **company** is the owner of a tracking domain in the DuckDuckGo entity list (Google LLC covers DoubleClick,
 Google Analytics, Google Ads). Self-hosted tracking (`<site> (first-party)`) counts as tracking requests and bytes
-but not as a company. A test checks that dbt and the crawler agree on every request's category.
+but not as a company. A dbt test (severity: warn) compares the tracking flag from dbt with the crawler's and reports if they disagree on
+more than 2% of requests.
 
 ## 6. Metrics
 
@@ -158,7 +159,7 @@ Signals the crawler recorded but that were not reproduced by hand are reported a
 
 ## 10. Pipeline and reproducibility
 
-Raw JSONL → `load/load_raw.py` → DuckDB (local) and PostgreSQL (Neon) → dbt (staging → prep → marts, 64 tests,
+Raw JSONL → `load/load_raw.py` → DuckDB (local) and PostgreSQL (Neon) → dbt (staging → prep → marts, with tests,
 identical results on both engines) → Tableau (Neon, schema `marts`). `scripts/results_numbers.py` prints every
 headline number from the marts. Raw data and screenshots are not in the repository.
 

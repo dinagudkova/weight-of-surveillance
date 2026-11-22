@@ -25,7 +25,7 @@
 ## For regulators and consumer protection
 
 7. **How common is "pay or okay", and does it hide the reject option or remove it entirely?**
-   Two groups seen in the pilot: reject is available only in the settings, or there is no reject without a subscription.
+   Two groups: reject is available only in the settings, or there is no reject without a subscription.
 8. **How often does tracking start before the user makes any choice?**
    Tracker cookies and advertising or identity requests before any interaction, with a list of candidates for manual verification. Framed as indicators, not violations.
 
@@ -34,9 +34,19 @@
 9. **How much of tracking is visible from the browser at all?**
    Share of sites that block the crawler, and examples of server-side tracking. This is the limit of what can be measured from the outside.
 
-## Main questions for the presentation
+## Where each question is answered
 
-Questions 1, 3, 4 and 7. The others become additional dashboard sections.
+| Question | Tableau story | Numbers |
+|---|---|---|
+| 1 Cost of "Accept all" | steps 2, 3 and 7 | results: consent effect, first seconds, share of tracking, bytes and script time |
+| 2 Companies and identity syncing | step 6 | results: companies. The share of ID-syncing requests is not reported; only sites with identity requests are counted |
+| 3 Does "Reject all" stop tracking | step 4 | results: statistics (Reject vs no choice), manual checks |
+| 4 Differences between groups | steps 2 and 8 | results: consent effect by group |
+| 5 Market concentration | step 6 | results: companies (reach by sites). Data volume by company is not reported |
+| 6 Consent platforms | step 5 | results: consent platforms. The weight of the banner is in `mart_cmp_market.median_consent_bytes`, not reported |
+| 7 "Pay or okay" | step 5 | results: paid option, reject options |
+| 8 Tracking before a choice | step 1 | results: before any choice, Google consent signals |
+| 9 What is visible from the browser | not in the story | methodology, section 11 |
 
 ## Out of scope
 

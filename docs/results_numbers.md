@@ -58,6 +58,12 @@ Source: `mart_cmp_market`. 449 sites with a banner, one platform per site.
 | In-house banner                                           | 17    | 1                  |
 | Cookiebot                                                 | 15    | 0                  |
 | Didomi                                                    | 13    | 2                  |
+| Other platforms (each smaller than Didomi)                | 26    | 1                  |
+| **Total**                                                 | **449** | **148**          |
+
+`mart_site_consent_effect.cmp` (shown per site in the story) names the platform from the banner only;
+`mart_cmp_market` also uses the domain the banner is loaded from. So three sites count as Usercentrics here (76)
+but have no platform name per site (73 there).
 
 ## Paid option in the banner
 
@@ -91,8 +97,13 @@ the banner offers a paid subscription (`pay_or_okay`) and whether the crawler ma
 | **Total**                    |                                                                                                                                        | **449** | **165** |
 
 So every one of the 148 banners with a paid option either hides the free reject below the first layer or, as
-far as the crawler could tell, has none. "No free reject found" is the crawler's result, not a proof; markt.de
-was checked by hand (only "Accept all" or a subscription), kleinanzeigen.de has a free reject in the settings.
+far as the crawler could tell, has none. Both labels are the crawler's result, not a proof:
+
+- **"reject only in settings" is inferred**, not observed: the crawler does not record where it found the reject.
+  56 of the 66 sites use Sourcepoint, where the path to the reject cannot be measured (see [methodology.md](methodology.md), section 12).
+- **"no reject without subscription" means the crawler found none.** Two sites were checked by hand: markt.de
+  confirmed (only "Accept all" or a subscription); kleinanzeigen.de **not confirmed**: the crawler found no free
+  reject, by hand there is one in the settings. So the 82 sites (media: 65 of 165, 39%) are an upper estimate.
 
 "No free reject found" by group (`mart_group_summary.sites_no_free_reject`): media 65, services &
 entertainment 13, shopping 2, finance & health 2.
@@ -196,8 +207,9 @@ on 106), Adobe (analytics, 39), Amazon (analytics and advertising, 29 each), Mic
 
 How to read this: a request is not the same as data collection with consent-free identifiers. Google's Consent
 Mode, for example, sends cookieless pings before a choice by design, and many ad requests only load code. The
-next section looks at Google in detail. The table is an indicator for manual checks, not proof of a violation. After the page has loaded, while the banner stays unanswered, almost nothing
-more happens (median 0 tracking requests in the 30-second window).
+next section looks at Google in detail. The table is an indicator for manual checks, not proof of a violation. After the page
+has loaded, while the banner stays unanswered, almost nothing more happens (median 0 tracking requests in the
+30-second window).
 
 ## Google before any choice: consent signals
 
@@ -210,7 +222,7 @@ URL is read: `gcs=G1xy` (Google Consent Mode; x = ad_storage, y = analytics_stor
 
 | Strongest signal among a site's Google hits before any choice                    | Sites        | With advertising hits |
 | -------------------------------------------------------------------------------- | ------------ | --------------------- |
-| Consent Mode reports ad_storage**granted**                                 | 6            | 4                     |
+| Consent Mode reports ad_storage **granted**                                 | 6            | 4                     |
 | Consent Mode reports analytics_storage granted (ads denied)                      | 1            | 0                     |
 | Hits without any denied signal                                                   | 36           | 32                    |
 | Only denied, empty or non-personalised signals, or URLs cut before the parameter | 36           | 27                    |
@@ -285,13 +297,27 @@ lower-bound visits excluded, so media covers only 83 sites). Secondary metric.
 | Gambling                  | 11    | 12%          |
 | Public sector & education | 8     | 0%           |
 
+### Bytes and script time on media sites after Accept
+
+Source: `mart_site_consent_effect` (`accept_tracking_bytes`, `accept_script_ms`, `none_script_ms`; media sites
+with a banner). Used in the story (step 7) and the talk. Not printed by `scripts/results_numbers.py`.
+
+| Metric (median per site) | Sites | Value |
+| --- | --- | --- |
+| Tracking bytes in 30 s after Accept, all usable Accept visits (60 lower bounds included) | 143 | 4.2 MB |
+| Tracking bytes, without the lower-bound visits (same sites as the 54% share) | 83 | 3.9 MB |
+| Script time after Accept | 83 | 1,190 ms |
+| Script time without a choice, same sites | 83 | 220 ms |
+
+Script time is not recorded for memory-aborted visits, so it covers the 83 sites only.
+
 ## Identity requests before a choice and after Reject
 
 37 sites with a banner send identity requests (ID syncing, cookie matching, telco identifiers) during page load
 before any choice; 19 of 301 sites with a measured Reject send them in the 30 seconds after the click. Earlier
 hand-checked cases: the Ippen network before a choice (mannheim24.de), vevor.de and frankenpost.de after Reject
 (partners claim "legitimate interest"). Earlier summaries counted ~29 and ~18 sites with a narrower definition
-(ID-sync URLs only); a dedicated ID-sync mart is planned.
+(ID-sync URLs only). A dedicated ID-sync mart was not built.
 
 ## Sensitivity: Germany only
 
@@ -380,7 +406,7 @@ window`, any tracking request per site, same 299 sites):
 What remains on the 73 sites with tracking only after Reject is mostly **ad delivery**: Google advertising on 19 of
 them (ad rendering and measurement: `pagead2.googlesyndication.com/pagead/gen_204`, `tpc.googlesyndication.com`
 ad images, SafeFrame), then Virtual Minds and Microsoft (7 each), PubMatic, Nielsen and Outbrain (6 each), Teads and
-Criteo (5 each). The reading that fits: without a choice the page holds its ad slots back; after a Reject it starts
+Criteo (5 each). The most likely reading (not tested directly): without a choice the page holds its ad slots back; after a Reject it starts
 loading ads, which the ad-tech companies say are non-personalised or based on "legitimate interest". So a reject
 does not mean "no contact with ad tech": on more than half of the sites with a working reject, ad-tech companies
 receive requests (with the user's IP address and the page) within 30 seconds of the click.

@@ -10,7 +10,7 @@ Tableau dashboard. This page compares them on the final data of the study.
 crawl, TCF crawl; about 745,000 request rows):
 
 1. load the raw tables from JSONL (`load/load_raw.py`),
-2. full dbt build (`dbt build --full-refresh`: seeds, 5 views, 10 tables, 29 tests), three times,
+2. full dbt build (`dbt build --full-refresh`: seeds, 5 views, 10 tables, 29 tests at the time of the benchmark; the project has grown since), three times,
 3. four typical queries, each three times after one warm-up run,
 4. storage size.
 
@@ -79,8 +79,8 @@ dialects differ):
 ## Conclusion
 
 For an analytical pipeline of this size, DuckDB is the faster and simpler engine: it reads the crawl files
-directly, builds the whole project in seconds and answers analytical queries one to two orders of magnitude
-faster than PostgreSQL. PostgreSQL earns its place at the end of the pipeline: it is the database the
+directly, builds the whole project in seconds and answers analytical scans about 20× faster
+than PostgreSQL on the like-for-like query. PostgreSQL earns its place at the end of the pipeline: it is the database the
 dashboard tool connects to, it is shared and always on, and Neon makes that possible without running a
 server. Most of Neon's extra time is the network, which matters for loading and building but not for a
 Tableau extract. Using both — DuckDB to develop and analyse, PostgreSQL to serve — fits the project better

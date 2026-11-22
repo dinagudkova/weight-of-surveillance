@@ -25,7 +25,17 @@
    python sample/build_sample.py --from-reviewed sample/candidates.csv --sample 500 --market de
    ```
 
-   Output: `sample/sites_study.csv` in crawler format (`url,category,...`).
+   Output: `sample/sites_study.csv` in crawler format (`url,category,...`): 477 sites in the final study.
+
+4. **Boost** for public sector, health and finance, which are rare in the top 1,000: 48 more sites from the CrUX
+   top 5,000, marked `sample_source = crux_top5000_boost` (usage in the header of `build_boost.py`):
+
+   ```bash
+   python sample/build_sample.py --bucket 5000 --titles --candidates-out sample/candidates_top5000.csv
+   python sample/build_boost.py             # writes sample/boost_review.csv and sample/sites_boost.csv
+   ```
+
+   Together: 525 sites.
 
 ## Rules
 

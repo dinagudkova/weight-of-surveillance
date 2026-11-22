@@ -50,7 +50,8 @@ public sector, which has too few sites with a banner; details in [notebooks/stat
   banner after Accept, Microsoft on 74%, and even the 15th most frequent company on more than half. After Reject,
   Google is still seen on 24% of the sites.
 - **Paying instead of consenting:** 148 banners offer a paid, tracking-free subscription, 113 of them on media
-  sites. On 82 of them (65 media sites) the crawler found no free way to reject.
+  sites. On 82 of them (65 media sites) the crawler found no free way to reject; this is an upper estimate (one
+  of two hand-checked sites had a free reject in the settings).
 
 ## Pipeline
 
@@ -118,4 +119,6 @@ Full list: [docs/methodology.md](docs/methodology.md#12-limitations).
 - [DuckDuckGo Tracker Blocklists](https://github.com/duckduckgo/tracker-blocklists) and [autoconsent](https://github.com/duckduckgo/autoconsent)
 - [EasyList / EasyPrivacy / EasyList Germany](https://easylist.to/)
 
-Third-party lists keep their own licences.
+Copies of these lists are in `lists/` so that the classification can be reproduced. They keep their own licences:
+EasyList, EasyPrivacy and EasyList Germany are dual-licensed (GPLv3 or CC BY-SA 3.0), the DuckDuckGo tracker
+blocklist is CC BY-NC-SA 4.0 (non-commercial).
