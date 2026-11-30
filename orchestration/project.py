@@ -19,3 +19,7 @@ wos_dbt = DbtProject(
 )
 # Under `dagster dev`, run `dbt parse` on start so dbt/target/manifest.json is always up to date.
 wos_dbt.prepare_if_dev()
+
+# Fresh clone outside `dagster dev` (e.g. `dagster job execute`): create the manifest once.
+if not wos_dbt.manifest_path.exists():
+    wos_dbt.preparer.prepare(wos_dbt)
