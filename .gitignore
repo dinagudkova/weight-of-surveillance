@@ -15,3 +15,5 @@ dbt_packages/
 *.twbx
 *.hyper
 dbt/.user.yml
+.venv/
+.dagster/
