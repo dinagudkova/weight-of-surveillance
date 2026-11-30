@@ -1,3 +1,5 @@
+-- depends_on: {{ source('raw', 'real_requests') }}, {{ source('raw', 'manual_requests') }}
+
 -- Union of the automated crawl, the real-browser crawl and manual HAR imports (when loaded):
 -- The dataset column tells them apart; marts use var('main_dataset').
 {% set parts = [(source('raw', 'requests'), 'automated')] %}

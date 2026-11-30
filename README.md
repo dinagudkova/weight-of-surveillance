@@ -72,6 +72,7 @@ CrUX top list ──► sample + categories (Python) ──► crawler (Node.js 
                                                        ▼
                                    analysis (Python) + Tableau story (Tableau Public)
 ```
+Loading and the dbt build are orchestrated with Dagster (see [Orchestration](#orchestration-dagster)).
 
 Each site is opened in a fresh Chrome, the banner is answered (or left alone), and every request in the next
 30 seconds is recorded and matched against public tracker lists. Details: [docs/methodology.md](docs/methodology.md).
@@ -91,6 +92,43 @@ python scripts/dbt.py build                                          # staging -
 ```
 
 All commands, crawler options and output files: [docs/reproduce.md](docs/reproduce.md).
+
+## Orchestration (Dagster)
+
+Loading and transformation run as one Dagster pipeline (`orchestration/`):
+
+```
+data/raw/<crawl>/*.jsonl ─► raw/real_visits, raw/real_requests, raw/tcf_visits   (load/load_raw.py)
+                                     │
+                                     ▼
+                  dbt seeds ─► staging ─► prep ─► marts                          (dagster-dbt: dbt build)
+```
+
+![Dagster job daily_pipeline: schedule, latest run and asset groups](docs/figures/dagster_job.png)
+
+![Upstream lineage of fct_visits: raw tables, staging, prep](docs/figures/dagster_asset_detail.png)
+
+![A run of daily_pipeline: loader steps, then dbt build with 35 checks passed](docs/figures/dagster_run.png)
+
+- Every dbt model and seed is a Dagster asset, plus the three raw tables written by the existing loader (29 assets).
+  The raw asset keys match the dbt sources, so one graph runs from the crawl files to the Tableau marts.
+- dbt tests run as asset checks inside `dbt build`: a failing test turns the run red, and the models downstream
+  of it are not rebuilt, so the marts keep their last tested version.
+- Job `daily_pipeline` with schedule `daily_pipeline_schedule` (09:00, Europe/Berlin). A schedule fires only while
+  Dagster is running; locally that is `dagster dev`.
+- Steps run one after another in one process (`in_process_executor`): DuckDB allows one writing process at a time.
+- Staging models declare their optional raw sources with `-- depends_on:`, so they appear in the dbt manifest and in
+  the Dagster graph.
+- Scope: DuckDB only. The Neon copy is still loaded with `load_raw.py --target postgres` and
+  `scripts/dbt.py build --target neon`; the crawler runs separately (visible Chrome on several machines).
+
+```bash
+pip install -r requirements.txt
+bash scripts/dagster_dev.sh      # UI at http://localhost:3000, run history in .dagster/
+```
+
+The crawl folders default to `data/raw/real_final` and `data/raw/tcf_merged`; another folder can be set in the
+run config (Launchpad).
 
 ## Limitations
 

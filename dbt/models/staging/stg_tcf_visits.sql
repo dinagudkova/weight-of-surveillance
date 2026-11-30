@@ -1,3 +1,5 @@
+-- depends_on: {{ source('raw', 'tcf_visits') }}
+
 -- Consent-vendor crawl ("promise vs reality"). Until that crawl is loaded, raw.tcf_visits does not exist:
 -- the model then returns an empty result with the same columns, so the rest of the project still builds.
 {% set rel = adapter.get_relation(database=target.database, schema='raw', identifier='tcf_visits') %}

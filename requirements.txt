@@ -9,3 +9,6 @@ dbt-postgres>=1.10
 scipy>=1.11
 matplotlib>=3.8
 ipykernel>=6.0
+dagster
+dagster-webserver
+dagster-dbt
